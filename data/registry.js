@@ -1,16 +1,17 @@
 // Generated — question counts per exam.
 window.PREP_REGISTRY = {
  "firstbank": {
-  "count": 716,
+  "count": 735,
   "cats": {
    "Critical Reasoning": 32,
-   "Verbal Reasoning": 496,
+   "Verbal Reasoning": 498,
    "Abstract Reasoning": 90,
-   "Numerical Reasoning": 98
+   "Numerical Reasoning": 102,
+   "General Knowledge": 13
   }
  },
  "gtbank": {
-  "count": 477,
+  "count": 478,
   "cats": {
    "Algebra": 34,
    "Averages & Rounding": 12,
@@ -30,7 +31,7 @@ window.PREP_REGISTRY = {
    "Numerical Reasoning": 14,
    "Verbal Reasoning": 8,
    "Critical Reasoning": 5,
-   "Abstract Reasoning": 12
+   "Abstract Reasoning": 13
   }
  },
  "premiumtrust": {
@@ -45,13 +46,30 @@ window.PREP_REGISTRY = {
   }
  },
  "access": {
-  "count": 141,
+  "count": 177,
   "cats": {
-   "Quantitative Reasoning": 80,
-   "Verbal Reasoning": 27,
-   "Critical Reasoning": 5,
+   "Quantitative Reasoning": 92,
+   "Verbal Reasoning": 39,
+   "Critical Reasoning": 10,
    "Intelligence & Patterns": 19,
-   "General Knowledge": 10
+   "General Knowledge": 10,
+   "Situational Judgement": 7
+  }
+ },
+ "uba": {
+  "count": 56,
+  "cats": {
+   "Numerical": 27,
+   "Synonyms": 21,
+   "Antonyms": 8
+  }
+ },
+ "diamond": {
+  "count": 35,
+  "cats": {
+   "Quantitative Reasoning": 22,
+   "Verbal Reasoning": 8,
+   "Critical Reasoning": 5
   }
  },
  "ey": {
@@ -65,6 +83,40 @@ window.PREP_REGISTRY = {
    "Critical Reasoning": 10
   }
  },
+ "deloitte": {
+  "count": 382,
+  "cats": {
+   "Quantitative Reasoning": 167,
+   "Verbal Reasoning": 75,
+   "Abstract Reasoning": 17,
+   "Numerical Reasoning": 100,
+   "General Knowledge": 20,
+   "Critical Reasoning": 3
+  }
+ },
+ "kpmg": {
+  "count": 177,
+  "cats": {
+   "Number Properties": 23,
+   "Algebra & Sequences": 10,
+   "Averages & Ratio": 11,
+   "Mixtures": 7,
+   "Percentages, Profit & Loss": 12,
+   "Work & Pipes": 16,
+   "Speed, Distance & Races": 27,
+   "Counting & Probability": 22,
+   "Logic & Puzzles": 22,
+   "Numerical Reasoning": 20,
+   "Verbal Reasoning": 7
+  }
+ },
+ "pwc": {
+  "count": 46,
+  "cats": {
+   "Numerical Reasoning": 21,
+   "Verbal Reasoning": 25
+  }
+ },
  "seplat": {
   "count": 271,
   "cats": {
@@ -75,15 +127,37 @@ window.PREP_REGISTRY = {
    "General Knowledge": 61
   }
  },
- "deloitte": {
-  "count": 382,
+ "nnpc": {
+  "count": 323,
   "cats": {
-   "Quantitative Reasoning": 167,
-   "Verbal Reasoning": 75,
-   "Abstract Reasoning": 17,
-   "Numerical Reasoning": 100,
-   "General Knowledge": 20,
-   "Critical Reasoning": 3
+   "Quantitative Reasoning": 152,
+   "Mathematics": 22,
+   "Verbal Reasoning": 41,
+   "Physics and Electrical": 29,
+   "Mechanical Engineering": 17,
+   "ICT": 17,
+   "General Knowledge": 45
+  }
+ },
+ "nlng": {
+  "count": 84,
+  "cats": {
+   "Numerical Reasoning": 40,
+   "Verbal Reasoning": 44
+  }
+ },
+ "exxonmobil": {
+  "count": 76,
+  "cats": {
+   "Numerical Reasoning": 36,
+   "Verbal Reasoning": 40
+  }
+ },
+ "bat": {
+  "count": 37,
+  "cats": {
+   "Numerical Reasoning": 20,
+   "Verbal Reasoning": 17
   }
  },
  "workforce": {
@@ -98,10 +172,10 @@ window.PREP_REGISTRY = {
   }
  },
  "general": {
-  "count": 84,
+  "count": 103,
   "cats": {
-   "Numerical Reasoning": 56,
-   "Verbal Reasoning": 28
+   "Numerical Reasoning": 68,
+   "Verbal Reasoning": 35
   }
  }
 };

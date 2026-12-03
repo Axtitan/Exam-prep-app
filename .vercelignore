@@ -1,0 +1,10 @@
+# Source documents and tooling are never served. Paths are anchored so assets/img/deloitte stays.
+/EY past questions
+/workforce questions
+/deloitte
+/*.txt
+/*.py
+/README.md
+/_config.yml
+/.taste-skill
+/.github

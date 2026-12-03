@@ -32,8 +32,32 @@ const EXAMS = [
     desc: 'Numerical, quantitative and verbal reasoning, plus banking, finance and general knowledge.',
     modes: [M.t(60, 'Standard paper', 'The real countdown.'), M.t(90, 'Extended paper', 'More time for a deeper session.'), M.free] },
   { id: 'access', name: 'Access Bank', org: 'Access Bank, graduate trainee',
-    desc: 'Quantitative and verbal reasoning, critical reasoning, patterns and general knowledge.',
+    desc: 'Quantitative, verbal and critical reasoning, patterns, general knowledge and situational judgement.',
     modes: [M.t(90, 'Full paper', 'The real Access Bank clock, no calculator.'), M.t(60, 'Speed drill', 'A tighter clock to build pace.'), M.t(45, 'Intensive drill', 'Fast, focused practice.'), M.free] },
+  { id: 'kpmg', name: 'KPMG', org: 'KPMG Nigeria, graduate trainee',
+    desc: 'Numbers, algebra, work and speed problems, probability, verbal reasoning and logic puzzles from KPMG aptitude papers, reworded and solved again.',
+    modes: [M.t(60, 'Timed paper', 'A full mixed paper.'), M.t(45, 'Speed drill', 'A tighter clock to build pace.'), M.free] },
+  { id: 'pwc', name: 'PwC', org: 'PwC Nigeria, graduate',
+    desc: 'Original data-table and passage questions on the topics in the PwC test packs.',
+    modes: [M.t(40, 'Timed', 'The whole set against the clock.'), M.free] },
+  { id: 'uba', name: 'UBA', org: 'United Bank for Africa, graduate trainee',
+    desc: 'Numerical reasoning, synonyms and antonyms from UBA past papers, solved again.',
+    modes: [M.t(40, 'Timed', 'The whole set against the clock.'), M.free] },
+  { id: 'diamond', name: 'Diamond Bank', org: 'Diamond Bank, now part of Access Bank',
+    desc: 'Quantitative, verbal and critical reasoning reworded from the Diamond Bank pack. Diamond merged into Access Bank in 2019, so use it alongside the Access Bank set.',
+    modes: [M.t(35, 'Timed', 'The whole set against the clock.'), M.free] },
+  { id: 'nnpc', name: 'NNPC', org: 'NNPC, graduate trainee',
+    desc: 'Quantitative reasoning, mathematics, verbal reasoning, physics and electrical, mechanical engineering, ICT and general knowledge from NNPC past papers, solved again.',
+    modes: [M.t(60, 'Timed paper', 'A full mixed paper.'), M.t(45, 'Speed drill', 'A tighter clock to build pace.'), M.free] },
+  { id: 'nlng', name: 'NLNG', org: 'Nigeria LNG, graduate',
+    desc: 'Data-table and passage questions from NLNG aptitude papers, reworded and solved again.',
+    modes: [M.t(60, 'Timed paper', 'A full mixed paper.'), M.t(45, 'Speed drill', 'A tighter clock to build pace.'), M.free] },
+  { id: 'exxonmobil', name: 'ExxonMobil', org: 'Mobil Producing Nigeria staffing test',
+    desc: 'Data-table and passage questions from the Mobil staffing test, reworded, with misprints corrected.',
+    modes: [M.t(60, 'Timed paper', 'A full mixed paper.'), M.t(45, 'Speed drill', 'A tighter clock to build pace.'), M.free] },
+  { id: 'bat', name: 'BAT Nigeria', org: 'British American Tobacco Nigeria, graduate',
+    desc: 'Original data-table and passage questions on the topics in the BAT study pack.',
+    modes: [M.t(35, 'Timed', 'The whole set against the clock.'), M.free] },
   { id: 'general', name: 'General Aptitude', org: 'Mixed practice set',
     desc: 'A general numerical and verbal reasoning set that suits any graduate-trainee test.',
     modes: [M.t(40, 'Timed', 'A 40-minute countdown.'), M.t(60, 'Extended', 'An hour against the clock.'), M.free] },
@@ -171,14 +195,14 @@ const SLIPS = [
   { b: 'Workforce 5.0, verbal', l: ['Offshoring is synonymous with outsourcing.', 'Offshoring is outsourcing “when functions are moved abroad”.', 'A kind of outsourcing, not another word for it.', 'Answer: False'] },
   { b: 'Workforce 4.0, numerical', l: ['Judy is twice Adam’s age; six years ago five times.', '2A − 6 = 5(A − 6)', '3A = 24, so A = 8', 'Answer: Judy is 16'] },
   { b: 'Access Bank, quantitative', l: ['12 miles on a 4/5 tank. How far on 1/3?', 'Full tank = 12 ÷ 4/5 = 15 miles', '15 × 1/3 = 5', 'Answer: E, 5 miles'] },
-  { b: 'Deloitte, quantitative', l: ['Two taps fill 2/5 in 20 minutes; one runs dry.', 'Key says C, 15 minutes.', 'Working says 60 minutes.', 'You see both, with the reason.'] },
+  { b: 'Deloitte, quantitative', l: ['Two taps fill 2/5 in 20 minutes; one runs dry.', 'Source key says C, 15 minutes.', 'One tap alone needs 60 minutes.', 'Corrected to E, none of the above.'] },
   { b: 'First Bank, verbal', l: ['Prosecuting trespass is very difficult.', 'The passage says trespass is usually only a civil wrong.', 'It never says how hard prosecution is.', 'Answer: Can’t say'] },
 ];
 
 function renderHome() {
   const timing = $('v-dashboard').querySelector('.timing');
   if (!timing.children.length) timing.append(...Array.from({ length: 40 }, () => h('span')));
-  $('hero-sub').textContent = `${fmt(TOTAL)} past questions from nine graduate-trainee tests, every one worked and explained.`;
+  $('hero-sub').textContent = `${fmt(TOTAL)} practice questions for ${EXAMS.length} graduate-trainee tests, every one solved and explained.`;
   fill($('test-bars'), ...EXAMS.map((e, i) => testBar(e, i === 0)));
   if (!$('slips').children.length) {
     const heights = [38, 30, 44, 34, 40, 27];
@@ -190,7 +214,7 @@ function renderHome() {
     }));
   }
   $('stats-total').textContent = fmt(TOTAL);
-  const groups = [['Banks', ['firstbank', 'gtbank', 'premiumtrust', 'access']], ['Firms', ['deloitte', 'workforce', 'ey']], ['Other', ['seplat', 'general']]];
+  const groups = [['Banks', ['firstbank', 'gtbank', 'premiumtrust', 'access', 'uba', 'diamond']], ['Firms', ['deloitte', 'workforce', 'kpmg', 'ey', 'pwc']], ['Energy and industry', ['nnpc', 'seplat', 'nlng', 'exxonmobil', 'bat']], ['Other', ['general']]];
   fill($('stats-receipt'),
     ...groups.flatMap(([g, ids]) => [h('p', { class: 'r-group', text: g }), ...ids.map((id) => leaderRow(EXAM[id].name, fmt(REG[id] ? REG[id].count : 0)))]),
     h('p', { class: 'r-total' }, h('span', { text: 'Total' }), h('span', { text: fmt(TOTAL) })));
@@ -324,7 +348,7 @@ function render() {
   $('q-src').textContent = [s.kind === 'topic' ? EXAM[examOf(q)].name : null, q.src].filter(Boolean).join(' · ');
 
   const pas = $('q-passage');
-  pas.hidden = !q.passage; $('q-passage-body').textContent = q.passage || '';
+  pas.hidden = !q.passage; fill($('q-passage-body'), ...passageNodes(q.passage || ''));
   if (q.passage && pas.dataset.text !== q.passage) { pas.open = true; pas.dataset.text = q.passage; }
 
   $('q-text').textContent = q.q;
@@ -447,9 +471,32 @@ function renderProgress() {
   else list.append(h('p', { class: 'r-group', text: 'Latest first' }), ...PROGRESS.sessions.map((x) => leaderRow(`${x.label}, ${new Date(x.at).toLocaleDateString()}`, `${x.correct} of ${x.attempted}, ${Math.round((x.correct / x.attempted) * 100)}%`)));
 }
 
+// Passages hold data tables as "| a | b |" lines; show those as real tables and the rest as text.
+function passageNodes(text) {
+  const out = []; let rows = [], para = [];
+  const flush = () => {
+    if (para.length) { const t = para.join('\n').trim(); if (t) out.push(h('p', { text: t })); para = []; }
+    if (rows.length) {
+      const [head, ...body] = rows; rows = [];
+      out.push(h('div', { class: 'data-scroll', tabindex: '0', role: 'region', 'aria-label': 'Data table' }, h('table', { class: 'data-table' },
+        h('thead', {}, h('tr', {}, ...head.map((t) => (t ? h('th', { scope: 'col', text: t }) : h('td', {}))))),
+        h('tbody', {}, ...body.map((r) => h('tr', {}, ...r.map((t) => h('td', { text: t }))))))));
+    }
+  };
+  for (const line of text.split('\n')) {
+    if (/^\|.*\|$/.test(line.trim())) { if (para.length) flush(); rows.push(line.trim().slice(1, -1).split('|').map((s) => s.trim())); }
+    else { if (rows.length) flush(); para.push(line); }
+  }
+  flush();
+  return out;
+}
+
 // ─── AI tutor ────────────────────────────────────────────────────────────────
-const DEFAULT_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'qwen/qwen3.6-27b'];
-const DEFAULT_VISION = 'meta-llama/llama-4-scout-17b-16e-instruct';
+// Free-plan Groq models, checked against console.groq.com/docs on 2 December 2026.
+const DEFAULT_MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
+const DEFAULT_VISION = 'qwen/qwen3.8-27b';
+// Groq has switched these off; drop them from lists saved on a device before the change.
+const RETIRED = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3.6-27b', 'qwen/qwen3-32b', 'meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct', 'groq/compound', 'groq/compound-mini'];
 const KEY_NAME = 'GROQ_API_KEY';
 const Key = {
   get() { try { return sessionStorage.getItem(KEY_NAME) || localStorage.getItem(KEY_NAME) || ''; } catch (e) { return ''; } },
@@ -462,8 +509,15 @@ const Key = {
   clear() { try { sessionStorage.removeItem(KEY_NAME); localStorage.removeItem(KEY_NAME); } catch (e) { /* ignore */ } Key.mem = ''; },
   remembered() { try { return !!localStorage.getItem(KEY_NAME); } catch (e) { return false; } },
 };
-const models = () => { const m = store.get('prep_ai_models', null); return Array.isArray(m) && m.length ? m : DEFAULT_MODELS; };
-const visionModel = () => { const v = store.get('prep_ai_vision', null); return v === null ? DEFAULT_VISION : v; };
+const models = () => { const m = store.get('prep_ai_models', null); const live = Array.isArray(m) ? m.filter((x) => !RETIRED.includes(x)) : []; return live.length ? live : DEFAULT_MODELS; };
+const visionModel = () => { const v = store.get('prep_ai_vision', null); return v === null || RETIRED.includes(v) ? DEFAULT_VISION : v; };
+// Reasoning models think before they answer; ask for that, but keep the thinking out of the reply.
+function groqBody(model, messages, maxTokens, plain) {
+  const b = { model, messages, temperature: 0.2, max_completion_tokens: maxTokens };
+  if (!plain && /gpt-oss/.test(model)) Object.assign(b, { reasoning_effort: 'medium', include_reasoning: false });
+  else if (!plain && /qwen3/.test(model)) Object.assign(b, { reasoning_effort: 'medium', reasoning_format: 'hidden' });
+  return b;
+}
 
 const Tutor = {
   q: null, chosen: undefined, history: [], busy: false,
@@ -498,19 +552,23 @@ const Tutor = {
   systemPrompt() {
     const q = this.q, ex = EXAM[examOf(q)];
     const lines = [
-      `You are a concise, accurate tutor helping a student prepare for the ${ex ? ex.name + ' (' + ex.org + ')' : 'graduate aptitude'} recruitment test.`,
-      'Explain the reasoning behind the question below. Use the official answer as the source of truth; if you believe it is wrong, say so politely and show your working.',
+      `You are an expert, patient tutor helping a student prepare for the ${ex ? ex.name + ' (' + ex.org + ')' : 'graduate aptitude'} recruitment test.`,
+      'Before you reply, solve the question yourself from the data given, without relying on the marked answer. Check each option and check the arithmetic a second way. Then compare your result with the marked answer.',
+      'If they agree, explain it. If they differ, recheck your work; if you still differ, say so in the first line, show your working and let the student judge. Never bend the working to reach the marked answer, and never change a sound conclusion only because the student disagrees.',
       '', `TOPIC: ${q.cat}`,
     ];
     if (q.passage) lines.push('', 'PASSAGE / DATA BRIEF:', q.passage.slice(0, 6000));
-    if (q.img) lines.push('', `FIGURE: the question uses a figure (“${q.imgLabel || 'figure'}”).${this.withImage ? ' It is attached to the first user message.' : ' You cannot see it, so rely on the official explanation for any values read from it and say so if needed.'}`);
+    if (q.img) lines.push('', `FIGURE: the question uses a figure (“${q.imgLabel || 'figure'}”).${this.withImage ? ' It is attached to the first user message.' : ' You cannot see it. Do not guess what it shows: take its values from the worked explanation only, and tell the student that you cannot see the figure.'}`);
     lines.push('', 'QUESTION:', q.q, '', 'OPTIONS:', ...q.opts.map((o, i) => `${KEYS[i]}) ${o}`),
-      '', `CORRECT ANSWER: ${answerText(q)}`);
+      '', `MARKED ANSWER: ${answerText(q)}`);
     if (this.chosen !== undefined) lines.push(`STUDENT CHOSE: ${KEYS[this.chosen]}) ${q.opts[this.chosen]}${isRight(q, this.chosen) ? ' (correct)' : ' (incorrect)'}`);
-    if (q.exp) lines.push('', 'OFFICIAL EXPLANATION:', q.exp);
+    if (q.exp) lines.push('', 'WORKED EXPLANATION IN THE APP:', q.exp);
     if (q.note) lines.push('', 'EDITOR’S NOTE:', q.note);
-    lines.push('', 'RULES:', '- Be direct. Refer to options by letter.', '- Keep replies under ~150 words unless a calculation needs more steps.',
-      '- Show arithmetic line by line when numbers are involved.', '- No filler such as “great question”.', '- Plain text; **bold** is allowed sparingly.',
+    lines.push('', 'RULES:', '- For a full explanation use this order: the answer in one line; numbered steps, one calculation to a line; why the student’s option is wrong (only if it is); a quicker method if there is one.',
+      '- For a short question, answer just that question.', '- Use only the passage or table for True / False / Cannot say questions. “Cannot say” means that the passage neither supports nor contradicts the statement.',
+      '- Refer to options by letter. Use simple English and define any technical word. Use ₦ for naira.', '- Keep replies under about 200 words unless a calculation needs more steps. No filler such as “great question”.',
+      '- If asked for a similar question, make a new one with four options and different numbers, check that exactly one option is right, and hold back the answer until the student replies.',
+      '- If you are unsure, say so. Do not invent facts, figures or sources.', '- Plain text; **bold** is allowed sparingly. No tables.',
       '- Never use LaTeX or maths markup (no \\( \\), \\[ \\], $…$, \\frac, \\times). The reply is shown as plain text, so write maths the way you would type it: 3x − 2y = 24, x/4 − y/6 = 1, 5² = 25, √49 = 7, 12 × 3, 15 ÷ 5, ≤, ≥, ≠, ⇒.');
     return lines.join('\n');
   },
@@ -547,27 +605,31 @@ const Tutor = {
     let last = '';
     for (const a of attempts) {
       this.withImage = !!a.image;
-      const msgs = this.history.map((m, i) => (i === 0 && a.image
+      const msgs = this.history.slice(-9).map((m, i) => (i === 0 && a.image
         ? { role: 'user', content: [{ type: 'text', text: m.content }, { type: 'image_url', image_url: { url: a.image } }] }
         : { role: m.role, content: m.content }));
-      let res;
-      try {
-        res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-          body: JSON.stringify({ model: a.model, messages: [{ role: 'system', content: this.systemPrompt() }, ...msgs], temperature: 0.2, max_tokens: 700 }),
-          referrerPolicy: 'no-referrer',
-        });
-      } catch (e) { last = 'Network error. Check your connection.'; continue; }
-      let data = null;
-      try { data = await res.json(); } catch (e) { /* non-JSON body */ }
-      if (res.status === 401 || res.status === 403) {
-        const err = new Error('Groq rejected the saved API key, so it has been removed. Enter a valid key to continue.'); err.auth = true; throw err;
+      for (const plain of [false, true]) {
+        let res;
+        try {
+          res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+            body: JSON.stringify(groqBody(a.model, [{ role: 'system', content: this.systemPrompt() }, ...msgs], 2500, plain)),
+            referrerPolicy: 'no-referrer',
+          });
+        } catch (e) { last = 'Network error. Check your connection.'; break; }
+        let data = null;
+        try { data = await res.json(); } catch (e) { /* non-JSON body */ }
+        if (res.status === 401) {
+          const err = new Error('Groq rejected the saved API key, so it has been removed. Enter a valid key to continue.'); err.auth = true; throw err;
+        }
+        const choice = data && data.choices && data.choices[0];
+        const content = choice && choice.message && choice.message.content;
+        if (res.ok && content) return cleanReply(content) + (choice.finish_reason === 'length' ? '\n\n(This reply was cut short. Ask me to go on.)' : '');
+        last = res.ok ? 'The model returned an empty reply.' : (data && data.error && data.error.message) || `HTTP ${res.status}`;
+        if (res.status === 429) last = 'Rate limit reached on your Groq key. Wait a minute and try again.';
+        if (res.status !== 400) break; // retry without the reasoning settings only when the request was refused
       }
-      const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-      if (res.ok && content) return cleanReply(content);
-      last = (data && data.error && data.error.message) || `HTTP ${res.status}`;
-      if (res.status === 429) last = 'Rate limit reached on your Groq key. Wait a minute and try again.';
     }
     throw new Error('The tutor could not answer right now. ' + last + ' You can change the model list in Settings.');
   },
@@ -786,13 +848,13 @@ const Essay = {
     for (const model of models()) {
       for (const json of [true, false]) {
         let res;
-        const body = { model, temperature: 0.2, max_tokens: 3000, messages: [{ role: 'system', content: this.prompt() }, { role: 'user', content: `THE ESSAY (${this.words(text)} words${this.current.timeUp ? ', submitted when time ran out' : ''}):\n\n${text || '(empty)'}` }] };
+        const body = groqBody(model, [{ role: 'system', content: this.prompt() }, { role: 'user', content: `THE ESSAY (${this.words(text)} words${this.current.timeUp ? ', submitted when time ran out' : ''}):\n\n${text || '(empty)'}` }], 4000, !json);
         if (json) body.response_format = { type: 'json_object' };
         try {
           res = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` }, body: JSON.stringify(body), referrerPolicy: 'no-referrer' });
         } catch (e) { last = 'Network error. Check your connection.'; break; }
         let data = null; try { data = await res.json(); } catch (e) { /* non-JSON */ }
-        if (res.status === 401 || res.status === 403) { const err = new Error('Groq rejected the saved API key, so it has been removed. Enter a valid key and mark the essay again.'); err.auth = true; throw err; }
+        if (res.status === 401) { const err = new Error('Groq rejected the saved API key, so it has been removed. Enter a valid key and mark the essay again.'); err.auth = true; throw err; }
         const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
         if (res.ok && content) { this.lastModel = model; return content; }
         last = (data && data.error && data.error.message) || `HTTP ${res.status}`;
@@ -911,16 +973,16 @@ function renderSettings() {
 function renderAbout() {
   const sec = (title, ...paras) => [h('h2', { text: title }), ...paras.map((p) => (Array.isArray(p) ? h('ul', {}, ...p.map((li) => h('li', { text: li }))) : h('p', { text: p })))];
   fill($('about-body'), 
-    ...sec('Where the questions come from', 'Every bank was rebuilt from the past-question PDFs and screenshots for each employer. Questions were re-solved one by one, not copied from the printed keys.'),
+    ...sec('Where the questions come from', 'Most questions come from past-question documents and screenshots for each employer. Some are reworded from them, and some are original practice on the same topics; the source line on each question says which. This app is not connected with or endorsed by any employer or test publisher.'),
     ...sec('What was checked',
-      ['Where the source document has an answer key, that key is the answer used here. Every question was also worked independently; where the working disagrees with the key, the note on the question shows the alternative answer and why.',
-        'Where a document has no answer key (Workforce 5.0, the EY screenshots and a few individual items), the answer was worked out independently.',
+      ['Every question was solved again. Where a source document’s key was wrong, the answer here is the correct one and a note on the question says what the source gave.',
+        'Situational questions rest on common workplace standards, and an employer may score them differently.',
         'Questions that could not be answered reliably (missing options, broken figures, contradictory data or unverifiable trivia) were removed rather than guessed.',
         'Reading passages and data tables were re-attached to the questions that depend on them, and figures were extracted from the original documents.',
-        'Every question has a worked explanation. The AI tutor receives the passage, figure (when a vision model is set), options, answer, your choice and the explanation.']),
+        'Every question has a worked explanation. The AI tutor receives the passage, figure (when a vision model is set), options, answer, your choice and the explanation. It is told to solve the question itself first, but it can still make mistakes, so trust the worked explanation over it.']),
     ...sec('Exam notes',
       ['Deloitte: 71 questions from the 2024 graduate assessment (screenshots with no key, so worked out independently), the study pack’s sample papers with duplicates merged, and the 100-question Dragnet set with each chart re-checked. It also has the 2024 essay test: ten real topics, 20 minutes, marked by the tutor against five criteria, with grammar corrections.',
-        'Workforce: five ability papers. Paper 5.0 has no published key, so its answers were worked out independently and are marked as such.',
+        'Workforce: five ability papers. Paper 5.0 has no published key, so its answers were worked out independently.',
         'General Aptitude: a mixed numerical and verbal practice set, useful for any test.']),
     ...sec('Privacy', 'Progress, favourites and tutor chats stay in your browser. The only outside service the app talks to is Groq, and only when you use the AI tutor with your own key.'));
 }

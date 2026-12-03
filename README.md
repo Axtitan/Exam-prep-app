@@ -1,20 +1,28 @@
 # 🎯 Grad Prep — graduate trainee exam practice
 
-A static web app for practising Nigerian graduate trainee recruitment tests with real past questions. Every answer key has been rechecked, every question has a worked explanation, and an AI tutor (Groq) can explain any question.
+A static web app for practising Nigerian graduate trainee recruitment tests with past-paper, reworded and original practice questions (each question’s source line says which). Every answer has been solved again, every question has a worked explanation, and an AI tutor (Groq) can explain any question.
 
-**2,708 questions across nine tests, plus a marked essay test:**
+**3,668 questions across 17 tests, plus a marked essay test:**
 
 | Exam | Questions | Topics |
 |---|---:|---|
-| First Bank | 716 | Critical, Verbal, Abstract, Numerical Reasoning (+ assessment centre prep) |
-| GTBank / GTCO | 477 | Numerical, Verbal, Critical, Abstract Reasoning, Grammar, Comprehension |
-| Deloitte (incl. Dragnet) | 382 | 2024 assessment questions, study-pack Quantitative/Verbal/Abstract Reasoning, 100 Dragnet chart questions, and a timed essay test |
-| Premium Trust | 289 | Numerical, Verbal, Abstract, Logical & Critical Reasoning, Banking, ICT |
-| SEPLAT | 271 | Numerical, Quantitative, Verbal, Banking & Finance, General Knowledge |
-| Workforce | 248 | Five Workforce ability papers: verbal, numerical, abstract, critical, general |
-| Access Bank | 141 | Quantitative, Verbal, Critical Reasoning, patterns, General Knowledge |
-| EY (Jobberman) | 100 | Logical, Numerical, Verbal, Critical Reasoning |
-| General Aptitude | 84 | Mixed numerical and verbal practice |
+| First Bank | 735 | Critical, verbal, abstract, numerical reasoning, general knowledge (+ assessment centre prep) |
+| GTBank / GTCO | 478 | Numerical, verbal, critical, abstract reasoning, grammar, comprehension |
+| Deloitte (incl. Dragnet) | 382 | 2024 assessment questions, study pack, 100 Dragnet chart questions, and a timed essay test |
+| NNPC | 323 | Quantitative, mathematics, verbal, physics and electrical, mechanical, ICT, general knowledge |
+| Workforce | 299 | Verbal, numerical, abstract, critical, general |
+| Premium Trust | 289 | Numerical, verbal, abstract, logical and critical reasoning, banking, ICT |
+| SEPLAT | 271 | Numerical, quantitative, verbal, banking and finance, general knowledge |
+| KPMG | 177 | Numbers, algebra, work, speed, probability, verbal, logic |
+| Access Bank | 177 | Quantitative, verbal, critical reasoning, patterns, general knowledge, situational judgement |
+| General Aptitude | 103 | Mixed numerical and verbal practice |
+| EY (Jobberman) | 100 | Logical, numerical, verbal, critical reasoning |
+| NLNG | 84 | Data tables and passages |
+| ExxonMobil | 76 | Data tables and passages |
+| UBA | 56 | Numerical reasoning, synonyms, antonyms |
+| PwC | 46 | Original data tables and passages |
+| BAT Nigeria | 37 | Original data tables and passages |
+| Diamond Bank (now Access) | 35 | Quantitative, verbal, critical reasoning |
 
 ## Features
 
